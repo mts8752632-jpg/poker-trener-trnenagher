@@ -1,0 +1,353 @@
+{
+ "version": "2026-12-01",
+ "note": "Веса ошибок — оценка в bb за решение (по базам игрока и своду правил). Правятся без изменения кода.",
+ "verdict_thresholds": {
+  "correct_min_freq": 0.7,
+  "acceptable_min_freq": 0.2
+ },
+ "leak_status": {
+  "window_answers": 300,
+  "gone_max_err_pct": 5,
+  "holds_max_err_pct": 15,
+  "new_from_below_pct": 5,
+  "new_to_above_pct": 10
+ },
+ "size_rules": {
+  "3bet_oop_100bb": "4–4,5x к опену",
+  "3bet_oop_130_150bb": "5–5,5x",
+  "3bet_ip": "3–3,5x",
+  "squeeze_oop": "4x опена + 1x за каждого коллера",
+  "4bet_ip": "2,1–2,2x к 3-бету",
+  "4bet_oop": "~2,5x к 3-бету",
+  "sb_open": "2,5–3bb",
+  "btn_open": "2–2,5bb"
+ },
+ "spots": {
+  "bb_vs_utg": {
+   "title": "BB против опена UTG",
+   "rule": "3-бет ~3,5%: QQ+, AK, AQs + блеф A5s/A4s. AJs, ATs, KQs, JJ–22 — колл. Размер 3-бета 4–4,5x.",
+   "source": "дайджест №6–8",
+   "error_weights_bb": {
+    "should_fold_but_continued": 0.6,
+    "should_call_but_folded": 0.5,
+    "should_3bet_but_called": 0.4,
+    "should_3bet_but_folded": 1.5,
+    "3bet_instead_of_call": 0.4
+   },
+   "real_game_baseline_err_pct": 6.0,
+   "real_game_n": 2762,
+   "recommendations": [
+    "3-бет ~3,5%: QQ+, AK, AQs + блеф A5s/A4s. AJs, ATs, KQs, JJ–22 — колл. Размер 3-бета 4–4,5x.",
+    "Частые ошибки в твоей игре: QJo — fold (15), KJo — fold (11), 64s — call (10), J7s — call (9), ATo — fold (8)."
+   ]
+  },
+  "bb_vs_mp": {
+   "title": "BB против опена MP",
+   "rule": "Как против UTG; одномастные Kx ниже K9s — фолд.",
+   "source": "дайджест №6–8",
+   "error_weights_bb": {
+    "should_fold_but_continued": 0.6,
+    "should_call_but_folded": 0.5,
+    "should_3bet_but_called": 0.4,
+    "should_3bet_but_folded": 1.5,
+    "3bet_instead_of_call": 0.4
+   },
+   "real_game_baseline_err_pct": 7.7,
+   "real_game_n": 3109,
+   "recommendations": [
+    "Как против UTG; одномастные Kx ниже K9s — фолд.",
+    "Частые ошибки в твоей игре: KTo — fold (22), QJo — fold (20), K8s — call (15), K5s — call (11), K6s — call (10)."
+   ]
+  },
+  "bb_vs_co": {
+   "title": "BB против опена CO",
+   "rule": "3-бет ~5,5%: + AQo, A3s, половина JJ и AJo. Колл ~27%.",
+   "source": "дайджест №6–8",
+   "error_weights_bb": {
+    "should_fold_but_continued": 0.6,
+    "should_call_but_folded": 0.5,
+    "should_3bet_but_called": 0.4,
+    "should_3bet_but_folded": 1.5,
+    "3bet_instead_of_call": 0.4
+   },
+   "real_game_baseline_err_pct": 7.3,
+   "real_game_n": 3636,
+   "recommendations": [
+    "3-бет ~5,5%: + AQo, A3s, половина JJ и AJo. Колл ~27%.",
+    "Частые ошибки в твоей игре: Q7s — call (22), K2s — call (16), J7s — call (15), A8o — call (11), K6s — call (11)."
+   ]
+  },
+  "bb_vs_btn": {
+   "title": "BB против опена BTN",
+   "rule": "План 25.11: 3-бет ~15%, колл ~13%; офсьют ниже ATo/KJo/QJo/JTo/QTo/KTo/A9o/A8o — фолд. 3-бет в позиции? нет — BB без позиции: 4–4,5x.",
+   "source": "План по блайндам 25.11",
+   "error_weights_bb": {
+    "should_fold_but_continued": 0.6,
+    "should_call_but_folded": 0.5,
+    "should_3bet_but_called": 0.4,
+    "should_3bet_but_folded": 1.5,
+    "3bet_instead_of_call": 0.4
+   },
+   "real_game_baseline_err_pct": 15.3,
+   "real_game_n": 4899,
+   "recommendations": [
+    "План 25.11: 3-бет ~15%, колл ~13%; офсьют ниже ATo/KJo/QJo/JTo/QTo/KTo/A9o/A8o — фолд. 3-бет в позиции? нет — BB без позиции: 4–4,5x.",
+    "Частые ошибки в твоей игре: Q9o — call (39), K9o — call (39), A7o — call (37), J5s — call (24), J9o — call (23)."
+   ]
+  },
+  "bb_vs_sb": {
+   "title": "BB против опена SB",
+   "rule": "План 25.11: 3-бет ~20% (KQo, AJo — 3-бет), колл ~12%. Размер 3-бета в позиции 3–3,5x к опену.",
+   "source": "План по блайндам 25.11",
+   "error_weights_bb": {
+    "should_fold_but_continued": 0.6,
+    "should_call_but_folded": 0.5,
+    "should_3bet_but_called": 0.4,
+    "should_3bet_but_folded": 1.5,
+    "3bet_instead_of_call": 0.4
+   },
+   "real_game_baseline_err_pct": 24.5,
+   "real_game_n": 3895,
+   "recommendations": [
+    "План 25.11: 3-бет ~20% (KQo, AJo — 3-бет), колл ~12%. Размер 3-бета в позиции 3–3,5x к опену.",
+    "Частые ошибки в твоей игре: JTo — call (46), KTo — call (42), QTo — call (40), A6o — call (39), KQo — call (39)."
+   ]
+  },
+  "sb_vs_ep": {
+   "title": "SB против опена UTG/MP",
+   "rule": "SB 3-бет ~6,5%; колл из SB — только пары. Размер 3-бета 4–5x (без позиции).",
+   "source": "План по блайндам 25.11",
+   "error_weights_bb": {
+    "should_fold_but_continued": 0.6,
+    "should_call_but_folded": 0.5,
+    "should_3bet_but_called": 0.4,
+    "should_3bet_but_folded": 1.5,
+    "3bet_instead_of_call": 0.4
+   },
+   "real_game_baseline_err_pct": 2.7,
+   "real_game_n": 6997,
+   "recommendations": [
+    "SB 3-бет ~6,5%; колл из SB — только пары. Размер 3-бета 4–5x (без позиции).",
+    "Частые ошибки в твоей игре: AQo — fold (26), 22 — fold (19), 44 — fold (16), 77 — fold (13), 66 — fold (13)."
+   ]
+  },
+  "sb_vs_co": {
+   "title": "SB против опена CO",
+   "rule": "SB против CO: 3-бет ~10%, колл — только пары.",
+   "source": "План по блайндам 25.11",
+   "error_weights_bb": {
+    "should_fold_but_continued": 0.6,
+    "should_call_but_folded": 0.5,
+    "should_3bet_but_called": 0.4,
+    "should_3bet_but_folded": 1.5,
+    "3bet_instead_of_call": 0.4
+   },
+   "real_game_baseline_err_pct": 3.3,
+   "real_game_n": 4591,
+   "recommendations": [
+    "SB против CO: 3-бет ~10%, колл — только пары.",
+    "Частые ошибки в твоей игре: KQo — fold (34), 33 — fold (14), 44 — fold (14), 22 — fold (12), KTs — fold (11)."
+   ]
+  },
+  "sb_vs_btn": {
+   "title": "SB против опена BTN",
+   "rule": "SB против BTN: 3-бет ~14%, колл — только пары.",
+   "source": "План по блайндам 25.11",
+   "error_weights_bb": {
+    "should_fold_but_continued": 0.6,
+    "should_call_but_folded": 0.5,
+    "should_3bet_but_called": 0.4,
+    "should_3bet_but_folded": 1.5,
+    "3bet_instead_of_call": 0.4
+   },
+   "real_game_baseline_err_pct": 5.4,
+   "real_game_n": 6192,
+   "recommendations": [
+    "SB против BTN: 3-бет ~14%, колл — только пары.",
+    "Частые ошибки в твоей игре: ATo — fold (65), KJo — fold (53), 66 — fold (25), A2s — fold (25), 22 — fold (21)."
+   ]
+  },
+  "sb_rfi": {
+   "title": "SB опен (до тебя все сфолдили)",
+   "rule": "SB опен ~46%.",
+   "source": "План по блайндам 25.11",
+   "error_weights_bb": {
+    "opened_fold_hand": 0.3,
+    "folded_open_hand": 0.4,
+    "limp": 0.5
+   },
+   "real_game_baseline_err_pct": 4.5,
+   "real_game_n": 10108,
+   "recommendations": [
+    "SB опен ~46%.",
+    "Частые ошибки в твоей игре: K7o — fold (103), A2o — fold (98), A3o — fold (74), 43s — fold (32), K8o — fold (24)."
+   ]
+  },
+  "btn_rfi": {
+   "title": "BTN опен",
+   "rule": "BTN опен ~50%.",
+   "source": "дайджест №6",
+   "error_weights_bb": {
+    "opened_fold_hand": 0.3,
+    "folded_open_hand": 0.4,
+    "limp": 0.5
+   },
+   "real_game_baseline_err_pct": 3.1,
+   "real_game_n": 16580,
+   "recommendations": [
+    "BTN опен ~50%.",
+    "Частые ошибки в твоей игре: K5o — raise (109), 98o — fold (48), T3s — raise (41), T4s — raise (39), J2s — raise (37)."
+   ]
+  },
+  "sb_vs_bb3bet": {
+   "title": "SB против 3-бета BB",
+   "rule": "Продолжать ~40% опен-ренжа. 4-бет ~2,3x; A5s–A2s, KJs — 4-бет-блеф, на пуш фолд.",
+   "source": "План по блайндам 25.11, дайджест №7",
+   "error_weights_bb": {
+    "call_should_fold": 2.4,
+    "fold_should_continue": 2.0,
+    "4bet_should_fold": 3.0,
+    "call_should_4bet": 1.0
+   },
+   "real_game_baseline_err_pct": 35.2,
+   "real_game_n": 543,
+   "recommendations": [
+    "Продолжать ~40% опен-ренжа. 4-бет ~2,3x; A5s–A2s, KJs — 4-бет-блеф, на пуш фолд.",
+    "Частые ошибки в твоей игре: QJo — fold (16), KJo — fold (15), KQo — fold (11), ATo — fold (11), A6s — fold (9)."
+   ]
+  },
+  "btn_vs_3bet_std": {
+   "title": "BTN против 3-бета блайнда до 4,5x",
+   "rule": "В позиции — колл или 4-бет (2,1–2,2x); AQ, AJs, KQs, A5s–A2s чаще 4-бет.",
+   "source": "дайджест №6–8",
+   "error_weights_bb": {
+    "call_should_fold": 2.4,
+    "fold_should_continue": 2.0,
+    "4bet_should_fold": 3.0,
+    "call_should_4bet": 1.0
+   },
+   "real_game_baseline_err_pct": 15.5,
+   "real_game_n": 812,
+   "recommendations": [
+    "В позиции — колл или 4-бет (2,1–2,2x); AQ, AJs, KQs, A5s–A2s чаще 4-бет.",
+    "Частые ошибки в твоей игре: 33 — call (10), A9s — fold (6), AJo — fold (6), KQo — fold (6), A2s — call (4)."
+   ]
+  },
+  "btn_vs_3bet_big": {
+   "title": "BTN против 3-бета блайнда 5x+",
+   "rule": "Против 3-бета 5x+ при 100bb: KJs, QTs, K9s, коннекторы, мелкие пары — фолд.",
+   "source": "дайджест №6",
+   "error_weights_bb": {
+    "call_should_fold": 2.4,
+    "fold_should_continue": 2.0,
+    "4bet_should_fold": 3.0,
+    "call_should_4bet": 1.0
+   },
+   "real_game_baseline_err_pct": 9.8,
+   "real_game_n": 922,
+   "recommendations": [
+    "Против 3-бета 5x+ при 100bb: KJs, QTs, K9s, коннекторы, мелкие пары — фолд.",
+    "Частые ошибки в твоей игре: AQo — 4bet (6), AKs — call (5), QTs — call (4), TT — 4bet (4), JJ — 4bet (4)."
+   ]
+  },
+  "btn_vs_wide3bettor": {
+   "title": "BTN против широкого 3-беттора (3-бет 15%+, фолд на 4-бет 70%+)",
+   "rule": "Широкий 4-бет 2,1–2,2x; не больше 35–40% его 3-бетов. На 5-бет-пуш: QQ+, AK колл, блефы фолд.",
+   "source": "дайджест №8 (28.11)",
+   "error_weights_bb": {
+    "call_should_fold": 2.4,
+    "fold_should_continue": 2.0,
+    "4bet_should_fold": 3.0,
+    "call_should_4bet": 1.0
+   },
+   "real_game_baseline_err_pct": null,
+   "real_game_n": null,
+   "recommendations": [
+    "Широкий 4-бет 2,1–2,2x; не больше 35–40% его 3-бетов. На 5-бет-пуш: QQ+, AK колл, блефы фолд."
+   ]
+  },
+  "btn3bet_vs_4bet_r2": {
+   "title": "Ты 3-бетнул с BTN, он 4-бетнул (4-бет-ренж до 2%)",
+   "rule": "Таблица 4-бета: при 4-бет-ренже до 2% пуш KK+; остальное — фолд.",
+   "source": "таблица 4-бета (свод правил)",
+   "error_weights_bb": {
+    "push_should_fold": 10,
+    "fold_should_push": 8
+   },
+   "real_game_baseline_err_pct": 25.0,
+   "real_game_n": 16,
+   "recommendations": [
+    "Таблица 4-бета: при 4-бет-ренже до 2% пуш KK+; остальное — фолд.",
+    "Частые ошибки в твоей игре: QQ — push (2), AKo — push (1), QTs — push (1)."
+   ]
+  },
+  "btn3bet_vs_4bet_r3": {
+   "title": "Ты 3-бетнул с BTN, он 4-бетнул (4-бет-ренж 2,5–3%)",
+   "rule": "Таблица 4-бета: при 4-бет-ренже 2,5–3% пуш QQ+,AKs,AKo; остальное — фолд.",
+   "source": "таблица 4-бета (свод правил)",
+   "error_weights_bb": {
+    "push_should_fold": 10,
+    "fold_should_push": 8
+   },
+   "real_game_baseline_err_pct": 21.9,
+   "real_game_n": 105,
+   "recommendations": [
+    "Таблица 4-бета: при 4-бет-ренже 2,5–3% пуш QQ+,AKs,AKo; остальное — фолд.",
+    "Частые ошибки в твоей игре: JJ — push (4), AQo — push (3), AKo — fold (3), KQo — push (2), KTs — push (2)."
+   ]
+  },
+  "btn3bet_vs_4bet_r4": {
+   "title": "Ты 3-бетнул с BTN, он 4-бетнул (4-бет-ренж ~4%)",
+   "rule": "Таблица 4-бета: при 4-бет-ренже ~4% пуш JJ+,AKs,AKo; остальное — фолд.",
+   "source": "таблица 4-бета (свод правил)",
+   "error_weights_bb": {
+    "push_should_fold": 10,
+    "fold_should_push": 8
+   },
+   "real_game_baseline_err_pct": 17.9,
+   "real_game_n": 84,
+   "recommendations": [
+    "Таблица 4-бета: при 4-бет-ренже ~4% пуш JJ+,AKs,AKo; остальное — фолд.",
+    "Частые ошибки в твоей игре: KQs — push (2), JJ — fold (2), TT — push (2), AQs — push (2), A5s — push (2)."
+   ]
+  },
+  "btn3bet_vs_4bet_r6": {
+   "title": "Ты 3-бетнул с BTN, он 4-бетнул (4-бет-ренж 5–7%)",
+   "rule": "Таблица 4-бета: при 4-бет-ренже 5–7% пуш TT+,AKs,AKo,AQs; остальное — фолд.",
+   "source": "таблица 4-бета (свод правил)",
+   "error_weights_bb": {
+    "push_should_fold": 10,
+    "fold_should_push": 8
+   },
+   "real_game_baseline_err_pct": 14.3,
+   "real_game_n": 49,
+   "recommendations": [
+    "Таблица 4-бета: при 4-бет-ренже 5–7% пуш TT+,AKs,AKo,AQs; остальное — фолд.",
+    "Частые ошибки в твоей игре: AQs — fold (1), A5s — push (1), A4s — push (1), 77 — push (1), KQo — push (1)."
+   ]
+  },
+  "btn3bet_vs_4bet_r10": {
+   "title": "Ты 3-бетнул с BTN, он 4-бетнул (4-бет-ренж 10%+)",
+   "rule": "Таблица 4-бета: при 4-бет-ренже 10%+ пуш TT+,AKs,AKo,AQs,AQo,AJs; остальное — фолд.",
+   "source": "таблица 4-бета (свод правил)",
+   "error_weights_bb": {
+    "push_should_fold": 10,
+    "fold_should_push": 8
+   },
+   "real_game_baseline_err_pct": 25.0,
+   "real_game_n": 4,
+   "recommendations": [
+    "Таблица 4-бета: при 4-бет-ренже 10%+ пуш TT+,AKs,AKo,AQs,AQo,AJs; остальное — фолд.",
+    "Частые ошибки в твоей игре: 88 — push (1)."
+   ]
+  }
+ },
+ "global_rules": [
+  "Старшая рука не получает действие слабее младшей той же группы (фолд AJo при колле A9o — ошибка чарта).",
+  "Колл из SB — только пары.",
+  "Против 3-бета без позиции: KJs, KTs, QJs, QTs, JTs, коннекторы, A9s–A6s — фолд; AQ и QQ не фолдить.",
+  "Против 3-бета блайнда 5x+ при 100bb в позиции: KJs, QTs, K9s и коннекторы — фолд.",
+  "A5s–A2s 4-бетом блефуют; на пуш — фолд. 5-бет-пуш блефом — никогда.",
+  "UTG: A8s–A6s, K7s, K6s, 76s, 65s, 54s, QJo, KTo — фолд."
+ ]
+}
