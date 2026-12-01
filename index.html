@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Покер-тренажёр</title>
+<meta name="description" content="Тренажёр префлоп-решений на блайндах и баттоне, NL25/NL50 Zoom 6-max, 100bb">
+<meta name="theme-color" content="#0f1419">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Тренажёр">
+<meta name="format-detection" content="telephone=no">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div id="app">
+  <main id="screen" aria-live="polite">
+    <div class="loading">Загрузка данных…</div>
+  </main>
+  <nav id="tabs" class="tabs" hidden>
+    <button data-tab="home" class="tab"><span class="ti">🃏</span>Тренировка</button>
+    <button data-tab="progress" class="tab"><span class="ti">📈</span>Прогресс</button>
+    <button data-tab="leaks" class="tab"><span class="ti">🩹</span>Лики</button>
+    <button data-tab="data" class="tab"><span class="ti">💾</span>Данные</button>
+  </nav>
+</div>
+<div id="modal" class="modal" hidden></div>
+<script type="module" src="app.js"></script>
+</body>
+</html>

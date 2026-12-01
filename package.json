@@ -1,0 +1,11 @@
+{
+  "name": "poker-trener",
+  "private": true,
+  "type": "module",
+  "description": "PWA-тренажёр префлоп-решений",
+  "scripts": {
+    "test": "node --test tests/unit.test.mjs",
+    "e2e": "node tests/e2e.mjs",
+    "serve": "python3 -m http.server 8080"
+  }
+}
